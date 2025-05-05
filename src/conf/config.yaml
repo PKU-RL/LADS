@@ -1,0 +1,83 @@
+defaults:
+  # Set default options
+  - _self_
+  - model: base
+  - env: lorel_sawyer_state
+  # Turn off hydra output
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
+
+cuda_deterministic: False
+
+wandb: True
+proj_name: 'debug'
+exp_tag: null
+
+seed: 0
+resume: False
+load_options: False
+# freeze_loaded_options: False
+checkpoint_path: 
+
+eval: False
+
+render: False
+render_path: ./eval_${env.name}/
+
+spec_init: False
+batch_size: 256
+max_iters: 600
+warmup_steps: 5000
+
+use_lang: True
+lang_attn: False
+
+lr_decay: 0.1
+decay_steps: 100000
+
+# options config
+num_options: 20
+option_dim: 16  # 128
+codebook_dim: 16
+
+parallel: False
+savedir: 'checkpoints'
+savepath: ## to be filled in code
+
+method: ## to be filled in code
+
+learning_rate: 1e-4
+weight_decay: 1e-4
+enc_learning_rate: 1e-4
+dec_learning_rate: 1e-4
+lm_learning_rate: 1e-6
+
+trainer:
+  device:  ## to be filled in code
+  num_eval_episodes: 50
+  eval_parallel: 1
+  eval_interval: 20
+
+model:   
+  # Model specific configuration
+
+env:   
+  # Env specific configuration
+    skip_words: ['go', 'to', 'the', 'a', '[SEP]', 'and', '[PAD]']
+
+# IMPORTANT: train lm or not
+train_lm: False
+
+# Extra args
+log_interval: 5  # Log every this many iterations
+save_interval: 100 # Save networks every this many iterations
+stdout: True
+hydra_base_dir: "debug"
+exp_name: ""
+project_name: ${env.name}
+
+# Turn off hydra output
+hydra:
+  run:
+    dir: .
+  output_subdir:

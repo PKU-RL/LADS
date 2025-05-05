@@ -1,0 +1,56 @@
+# @package _global_
+
+env:
+  name: Kitchen-v0
+  state_dim: 521
+  action_dim: 9
+  discrete: False
+  eval_offline: False
+  use_state: False
+  eval_episode_factor: 1
+  eval_env:
+  use_subproc: True
+  image_encoder: True
+  use_joint_state: True
+
+train_dataset:
+  expert_location: 'data/kitchen_image'
+  num_trajectories: 509
+  normalize_states: False
+  no_lang: False
+  seed: ${seed}
+
+val_dataset:
+  expert_location: 'data/kitchen_image'
+  num_trajectories: 58
+  normalize_states: False
+  no_lang: False
+  seed: ${seed}
+
+trainer:
+  device:  ## to be filled in code
+  num_eval_episodes: 10
+  eval_parallel: 10
+  eval_interval: 1000
+
+lang_reconstructor:
+  hidden_size: 128
+  recon_type: 'transformer'
+
+model:
+  horizon: 20
+  lang_reconstruct: True
+  lang_recon_loss_coef: 0.01
+
+encoder:
+  enc_type: 'transformer'
+
+decoder:
+  use_hist: True
+
+dt:
+  n_layer: 4
+
+max_iters: 3000
+batch_size: 16
+save_interval: 1000

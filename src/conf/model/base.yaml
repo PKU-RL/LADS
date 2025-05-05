@@ -1,0 +1,16 @@
+# @package _global_
+
+model:
+  method: base
+  horizon: 8
+  use_lang: ${use_lang}
+  lang_encoder: "distilbert"
+  lang_reconstruct: False
+
+dt:
+  hidden_size: 128
+  n_layer: 2
+  n_head: 4
+  activation_function: 'relu'
+  n_positions: 1024
+  dropout: 0.1

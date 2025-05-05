@@ -1,0 +1,16 @@
+# python
+.vscode
+__pycache__
+
+# logs
+outputs
+debug
+log*
+
+out
+wandb
+
+# data & ckpt
+data
+*_raw
+*.ckpt

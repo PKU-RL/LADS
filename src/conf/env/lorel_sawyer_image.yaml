@@ -1,0 +1,42 @@
+# @package _global_
+
+env:
+  name: LorlEnv-v0
+  state_dim: (3, 64, 64)
+  action_dim: 5
+  discrete: False
+  eval_offline: False
+  use_state: False
+  eval_episode_factor: 2
+  eval_env:
+
+train_dataset:
+  expert_location: 'data/lorel/may_08_sawyer_50k'
+  num_trajectories: 40108
+  normalize_states: False
+  no_lang: False
+  seed: ${seed}
+  aug: True
+  load_pickle: True
+
+val_dataset:
+  expert_location: 
+  num_trajectories: 805
+  normalize_states: False
+  no_lang: False
+  seed: ${seed}
+  aug: True
+  load_pickle: True
+
+model:
+  horizon: 10
+  lang_reconstruct: True
+  lang_recon_loss_coef: 0.4
+
+trainer:
+  eval_interval: 20
+  eval_parallel: 10
+
+max_iters: 200
+decay_steps: 10000
+spec_init: True
